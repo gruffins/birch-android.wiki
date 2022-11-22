@@ -1,7 +1,7 @@
 Birch aims to be ultra lightweight and performant. It sits under 1000 source lines of code and contains no external dependencies. The library is thread safe.
 
 ## Threading
-Birch operates with 3 threads total.
+Birch operates with 2 threads total.
 
 1. The Birch-Logger thread is responsible for serializing logs and writing them to disk.
 2. The Birch-Network thread is responsible for IO
@@ -9,9 +9,6 @@ Birch operates with 3 threads total.
 
 ### Birch-Logger
 Calls to the logger are serialized into a single thread which will write things in the order that it was received. It is serialized so that it can be flushed to disk safely and in order. The logger uses a buffered writer so there is a chance that logs can be missed if the process dies and the buffer wasn't flushed.
-
-### Birch-Network
-Any network calls made by the library are made on the Birch-Network thread. The library will only ever open 1 connection at a time.
 
 ### Birch-Engine
 The birch engine is the heart of the logger and coordinates tasks between the logger and the network.
