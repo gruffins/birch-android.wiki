@@ -4,8 +4,7 @@ Birch aims to be ultra lightweight and performant. It sits under 1000 source lin
 Birch operates with 2 threads total.
 
 1. The Birch-Logger thread is responsible for serializing logs and writing them to disk.
-2. The Birch-Network thread is responsible for IO
-3. The Birch-Engine thread is responsible for all timing related items (syncing sources, pushing logs, etc).
+2. The Birch-Engine thread is responsible for all timing related items (syncing sources, pushing logs, etc).
 
 ### Birch-Logger
 Calls to the logger are serialized into a single thread which will write things in the order that it was received. It is serialized so that it can be flushed to disk safely and in order. The logger uses a buffered writer so there is a chance that logs can be missed if the process dies and the buffer wasn't flushed.
