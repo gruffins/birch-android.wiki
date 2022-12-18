@@ -4,9 +4,9 @@ To enable encryption, you simply copy the public encryption key from your Birch 
 Birch.init(context, "API_KEY", "YOUR_PUBLIC_ENCRYPTION_KEY")
 ```
 
-![image](https://user-images.githubusercontent.com/381273/208305650-9a8623e1-1d13-4cdb-ab7e-ec3f2e94837f.png)
-
 # General Architecture
+
+![image](https://user-images.githubusercontent.com/381273/208305650-9a8623e1-1d13-4cdb-ab7e-ec3f2e94837f.png)
 
 Birch uses 2048 bit RSA keys as well as AES256 to provide device level encryption.
 
